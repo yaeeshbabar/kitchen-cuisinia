@@ -1,0 +1,223 @@
+.header {
+  height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding-top: 0;
+  background: url(../assets/header.jpg) no-repeat;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(0, 0, 0, 0.2) 50%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  backdrop-filter: blur(2px);
+  z-index: 1;
+}
+
+.header-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2rem;
+  max-width: 800px;
+  padding: 0 2rem;
+  z-index: 2;
+  animation: fadeIn 3s;
+}
+
+.header-content h1 {
+  font-weight: 600;
+  color: white;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  margin: 0;
+}
+
+.header-content p {
+  color: white;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.header-content button {
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 1rem 2.5rem;
+  background-color: var(--primary-color);
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  margin-top: 1rem;
+}
+
+.header-content button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  background-color: #2d3553;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .header-content {
+    max-width: 90%;
+    padding: 0 1.5rem;
+  }
+  
+  .header-content h1 {
+    font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+  }
+  
+  .header-content p {
+    font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+  }
+}
+
+@media (max-width: 1024px) {
+  .header-content {
+    max-width: 95%;
+    padding: 0 1.2rem;
+    gap: 1.5rem;
+  }
+  
+  .header-content h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+  
+  .header-content p {
+    font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+  }
+  
+  .header-content button {
+    padding: 0.9rem 2.2rem;
+    font-size: clamp(0.95rem, 1.1vw, 1rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    height: 100vh;
+    min-height: 600px;
+  }
+  
+  .header-content {
+    max-width: 98%;
+    padding: 0 1rem;
+    gap: 1.2rem;
+  }
+  
+  .header-content h1 {
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  }
+  
+  .header-content p {
+    font-size: clamp(0.85rem, 1.2vw, 1rem);
+    line-height: 1.5;
+  }
+  
+  .header-content button {
+    padding: 0.8rem 2rem;
+    font-size: clamp(0.9rem, 1vw, 0.95rem);
+    margin-top: 0.8rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    min-height: 500px;
+  }
+  
+  .header-content {
+    padding: 0 0.8rem;
+    gap: 1rem;
+  }
+  
+  .header-content h1 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+  }
+  
+  .header-content p {
+    font-size: clamp(0.8rem, 1.1vw, 0.9rem);
+    line-height: 1.4;
+  }
+  
+  .header-content button {
+    padding: 0.7rem 1.8rem;
+    font-size: clamp(0.85rem, 0.95vw, 0.9rem);
+    margin-top: 0.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    min-height: 450px;
+  }
+  
+  .header-content {
+    padding: 0 0.6rem;
+    gap: 0.8rem;
+  }
+  
+  .header-content h1 {
+    font-size: clamp(1.4rem, 2.8vw, 1.8rem);
+  }
+  
+  .header-content p {
+    font-size: clamp(0.75rem, 1vw, 0.8rem);
+    line-height: 1.3;
+  }
+  
+  .header-content button {
+    padding: 0.6rem 1.5rem;
+    font-size: clamp(0.8rem, 0.9vw, 0.85rem);
+    margin-top: 0.5rem;
+    border-radius: 40px;
+  }
+}
+
+@media (max-width: 360px) {
+  .header {
+    min-height: 400px;
+  }
+  
+  .header-content {
+    padding: 0 0.4rem;
+    gap: 0.6rem;
+  }
+  
+  .header-content h1 {
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  }
+  
+  .header-content p {
+    font-size: clamp(0.7rem, 0.9vw, 0.75rem);
+    line-height: 1.2;
+  }
+  
+  .header-content button {
+    padding: 0.5rem 1.2rem;
+    font-size: clamp(0.75rem, 0.85vw, 0.8rem);
+    margin-top: 0.4rem;
+  }
+}
